@@ -1,0 +1,60 @@
+import discord
+import random
+from discord.ext import commands
+import os
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+
+@bot.event
+async def on_ready():
+    print(f'Hai fatto l\'accesso come {bot.user}')
+
+# Comando 1: bot che legge testo sull'inquinamento
+
+@bot.command()
+async def inquinamento2(ctx):
+    with open('inquinamento.txt', 'r', encoding='utf-8') as f:
+        #print(f.read())
+        await ctx.send(f.read())
+
+# Comando 2: bot che invia da un esempio di inquinamento
+
+lista_inquinamento = [
+    "L'inquinamento atmosferico è causato principalmente da emissioni industriali e veicolari.",
+    "L'inquinamento dell'acqua è spesso dovuto a scarichi industriali e rifiuti tossici.",
+    "L'inquinamento del suolo può derivare da rifiuti chimici e pesticidi utilizzati nell'agricoltura.",
+    "Le microplastiche sono una minaccia crescente per gli ecosistemi marini.",]
+
+@bot.command()
+async def inquinamento(ctx):
+    risposta = random.choice(lista_inquinamento)
+    await ctx.send(risposta)
+
+# Comando 3: bot che invia un meme sull'inquinamento
+
+@bot.command()
+async def inquinamento3(ctx):
+    img_name = random.choice(os.listdir('immagini'))
+    with open(f'immagini/{img_name}', 'rb') as f:
+            picture = discord.File(f)
+            await ctx.send(file=picture)
+
+
+@bot.command()
+async def help_inquinamento(ctx):
+    comandi = (
+        "Comandi disponibili:\n"
+        "$inquinamento - Invia una frase casuale sull'inquinamento.\n"
+        "$inquinamento2 - Legge un testo sull'inquinamento da un file.\n"
+        "$inquinamento3 - Invia un meme casuale sull'inquinamento.\n"
+        "$help_inquinamento - Mostra questo messaggio di aiuto."
+    )
+    await ctx.send(comandi)
+
+
+bot.run('TOKEN HERE')
